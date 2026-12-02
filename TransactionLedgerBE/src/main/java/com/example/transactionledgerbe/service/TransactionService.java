@@ -47,8 +47,6 @@ public class TransactionService {
         return PageResponse.from(page.map(TransactionResponse::from));
     }
 
-    @Transactional
-
     public TransactionCreationResult create(UUID userId, UUID idempotencyKey, CreateTransactionReq request) {
         BigDecimal amount = request.amount();
         String currency = request.currency().trim().toUpperCase(Locale.ROOT);
